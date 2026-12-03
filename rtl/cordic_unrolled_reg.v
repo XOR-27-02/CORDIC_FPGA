@@ -3,9 +3,6 @@
 // Throughput: one angle per clock. Latency: 2 clocks.
 // A valid bit travels with the data and marks which outputs are real results.
 //
-// TODO: port names (in_valid, out_valid) are provisional until the shared
-//       valid/ready interface is fixed.
-//
 // Author: Said
 
 module cordic_unrolled_reg (
