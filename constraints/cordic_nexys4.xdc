@@ -20,6 +20,9 @@ set_property -dict {PACKAGE_PIN P4 IOSTANDARD LVCMOS33} [get_ports {sw[15]}]
 set_property -dict {PACKAGE_PIN E16 IOSTANDARD LVCMOS33} [get_ports {btnC}]
 set_property -dict {PACKAGE_PIN F15 IOSTANDARD LVCMOS33} [get_ports {btnU}]
 set_property -dict {PACKAGE_PIN V10 IOSTANDARD LVCMOS33} [get_ports {btnD}]
+set_property -dict {PACKAGE_PIN T16 IOSTANDARD LVCMOS33} [get_ports {btnL}]
+set_property -dict {PACKAGE_PIN R10 IOSTANDARD LVCMOS33} [get_ports {btnR}]
+set_property -dict {PACKAGE_PIN C4 IOSTANDARD LVCMOS33} [get_ports {uart_rx}]
 set_property -dict {PACKAGE_PIN L3 IOSTANDARD LVCMOS33} [get_ports {seg[0]}]
 set_property -dict {PACKAGE_PIN N1 IOSTANDARD LVCMOS33} [get_ports {seg[1]}]
 set_property -dict {PACKAGE_PIN L5 IOSTANDARD LVCMOS33} [get_ports {seg[2]}]
@@ -43,7 +46,7 @@ create_clock -name sys_clk -period 10.000 [get_ports clk]
 set_property CFGBVS VCCO [current_design]
 set_property CONFIG_VOLTAGE 3.3 [current_design]
 
-# Switches and buttons enter through synchronizers. The display has no
+# Switches, buttons and the serial input enter through synchronizers. The display has no
 # external clock. Internal paths between registers remain timed.
-set_false_path -from [get_ports {sw[*] btnC btnU btnD}]
+set_false_path -from [get_ports {sw[*] btnC btnU btnD btnL btnR uart_rx}]
 set_false_path -to [get_ports {seg[*] an[*] dp}]

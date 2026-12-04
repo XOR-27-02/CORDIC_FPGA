@@ -7,7 +7,7 @@ set build_dir [file normalize [lindex $argv 0]]
 file mkdir $build_dir
 
 set rtl_dir [file join $root rtl]
-foreach module {cordic_angle_reduce cordic_output_restore cordic_iterative cordic_debounce cordic_nexys4} {
+foreach module {cordic_angle_reduce cordic_output_restore cordic_iterative cordic_debounce cordic_decimal_format cordic_uart_angle cordic_nexys4} {
     read_verilog [file join $rtl_dir $module.v]
 }
 read_xdc [file join $root constraints cordic_nexys4.xdc]
