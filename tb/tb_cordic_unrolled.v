@@ -3,8 +3,6 @@
 // Sweeps all 16,384 input codes in [-45 deg, 45 deg) and compares cos_out and
 // sin_out with $cos and $sin. Pass criterion (project brief): error <= 4 LSB,
 // with 1 LSB = 2^-14. Reports the number of failures and the maximum error.
-//
-// Author: Said
 
 `timescale 1ns/1ps
 
