@@ -63,8 +63,7 @@ The Vivado runners default to all published targets. To rerun a single sweep poi
 
 ## Authors
 
-- **Ishaq Kolla** ([@Ishaq-ML](https://github.com/Ishaq-ML)): iterative core, angle reduction and output restore, Python reference model and its tests, Nexys 4 demo (UART input, decimal display, angle panel), Vivado benchmark and comparison report.
-- **Said** ([@XOR-27-02](https://github.com/XOR-27-02)): micro-rotation stage, unrolled and registered unrolled cores, pipelined core, shared core testbench and the Windows test runner.
+Built and tested together by Ishaq Kolla ([@Ishaq-ML](https://github.com/Ishaq-ML)) and Said ([@XOR-27-02](https://github.com/XOR-27-02)), including the board bring-up and the Vivado benchmark.
 
 ## License
 
