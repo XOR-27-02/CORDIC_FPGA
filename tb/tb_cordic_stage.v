@@ -2,8 +2,6 @@
 // Self-checking testbench for cordic_stage, set up as iteration 1
 // (I = 1, ATAN = atan(0.5) = 77376). Two directed cases with expected values
 // worked out from the stage equations. Prints only failures, then "stage checked".
-//
-// Author: Said
 
 `timescale 1ns/1ps
 
