@@ -3,8 +3,6 @@
 # CORDIC testbench with Icarus Verilog.
 # Run from anywhere:  powershell -ExecutionPolicy Bypass -File cordic\run_tests.ps1
 # Set $env:CORDIC_PYTHON to your Python if Vivado's is not at the path below.
-#
-# Author: Said
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -29,7 +27,7 @@ vvp -n build\stage.vvp
 iverilog -I rtl -o build\unrolled.vvp tb\tb_cordic_unrolled.v @rtl
 vvp -n build\unrolled.vvp
 
-# Ishak's testbench for the iterative core
+# Ishaq's testbench for the iterative core
 iverilog -I rtl -o build\iterative_own.vvp tb\tb_cordic_iterative.v @rtl
 vvp -n build\iterative_own.vvp
 
