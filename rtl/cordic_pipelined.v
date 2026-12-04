@@ -11,8 +11,6 @@
 // Throughput: one angle per clock (in_ready is always 1).
 // Latency: ITERATIONS + 1 cycles (17 at the default), counted as in the brief:
 // accepted at edge E, result valid just after edge E + ITERATIONS + 1.
-//
-// Author: Said
 
 module cordic_pipelined #(
     parameter integer ITERATIONS = 16
