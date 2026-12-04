@@ -63,7 +63,7 @@ The Vivado runners default to all published targets. To rerun a single sweep poi
 
 ## Authors
 
-Built and tested together by Ishaq Kolla ([@Ishaq-ML](https://github.com/Ishaq-ML)) and Said ([@XOR-27-02](https://github.com/XOR-27-02)), including the board bring-up and the Vivado benchmark.
+Built and tested together by Ishaq Kolla ([@Ishaq-ML](https://github.com/Ishaq-ML)) and Said Lameche ([@XOR-27-02](https://github.com/XOR-27-02)), including the board bring-up and the Vivado benchmark.
 
 ## License
 
