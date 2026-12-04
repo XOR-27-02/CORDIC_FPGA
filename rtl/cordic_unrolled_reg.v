@@ -9,8 +9,6 @@
 // Throughput: one angle per clock (in_ready is always 1).
 // Latency: 1 cycle (accepted at edge E, result valid just after edge E+1).
 // A valid bit travels with the data and marks which outputs are real results.
-//
-// Author: Said
 
 module cordic_unrolled_reg #(
     parameter integer ITERATIONS = 16
