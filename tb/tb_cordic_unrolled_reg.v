@@ -3,8 +3,6 @@
 // Streams all 16,384 codes in [-45 deg, 45 deg) back to back, one per clock,
 // and checks every result for accuracy (<= 4 LSB against $cos and $sin),
 // order, and a latency of exactly 2 clocks.
-//
-// Author: Said
 
 `timescale 1ns/1ps
 
