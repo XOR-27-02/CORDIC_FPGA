@@ -91,7 +91,7 @@ def main():
                 run.relative_to(root),
             ])
     with (root / "results.csv").open("w", newline="") as output:
-        writer = csv.writer(output)
+        writer = csv.writer(output, lineterminator="\n")
         writer.writerow(FIELDS)
         writer.writerows(rows)
 

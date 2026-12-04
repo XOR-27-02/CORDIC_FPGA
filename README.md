@@ -43,7 +43,7 @@ Enter a signed angle in degrees and press **Enter**. The panel finds the Digilen
 
 ## Reproduce the comparison
 
-On Linux, use Python 3, Bash, Icarus Verilog and Vivado 2026.1. Run these commands from the repository root:
+On Linux, use Python 3.9 or later, Bash, Icarus Verilog and Vivado 2026.1. Run these commands from the repository root:
 
 ```bash
 bash benchmarks/run_simulations.sh .

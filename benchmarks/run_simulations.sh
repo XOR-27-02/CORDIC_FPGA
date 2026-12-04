@@ -20,11 +20,11 @@ for count in 1 8 16; do
       -P"tb_cordic_core.ITER=$count" -P"tb_cordic_core.LAT=$latency" \
       -o "$result.vvp" tb/tb_cordic_core.v rtl/*.v
     vvp -n "$result.vvp" "+VECTORS=$vectors" | tee "$result.log"
-    rg -q '^  PASS$' "$result.log"
+    grep -q '^  PASS$' "$result.log"
   done
 done
 
 iverilog -g2005 -Wall -Wno-timescale -I rtl -s tb_cordic_nexys4 \
   -Ptb_cordic_nexys4.UART_BIT_CYCLES=868 -o "$output/nexys4.vvp" tb/tb_cordic_nexys4.v rtl/*.v
 vvp -n "$output/nexys4.vvp" | tee "$output/nexys4.log"
-rg -q '^PASS:' "$output/nexys4.log"
+grep -q '^PASS:' "$output/nexys4.log"
