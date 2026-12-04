@@ -9,8 +9,6 @@
 // Formats (default parameters):
 //   x, y : signed, W bits, W-2 fraction bits (1.0 = 2^18)
 //   z    : signed angle code, ZW bits (full turn = 2^ZW)
-//
-// Author: Said
 
 module cordic_stage #(
     parameter W    = 20,      // x/y width
