@@ -11,9 +11,14 @@
 module tb_cordic_unrolled;
 
     reg  signed [15:0] angle;
+    wire signed [19:0] x, y;
     wire signed [15:0] cos_out, sin_out;
 
-    cordic_unrolled dut (.angle(angle), .cos_out(cos_out), .sin_out(sin_out));
+    // The datapath, then the shared rounding (quadrant 0: no sign fix)
+    cordic_unrolled dut (.angle(angle), .x_out(x), .y_out(y));
+    cordic_output_restore round (
+        .x(x), .y(y), .quadrant(2'd0), .cosine(cos_out), .sine(sin_out)
+    );
 
     localparam real PI = 3.141592653589793;
     real    rad, want_cos, want_sin, err_cos, err_sin, max_err;
