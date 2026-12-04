@@ -18,8 +18,6 @@
 //            -o tb/sim.vvp tb/tb_cordic_core.v rtl/*.v
 //   vvp tb/sim.vvp +VECTORS=tests/vectors/cordic_iter16.mem
 // run_tests.ps1 runs every core at ITERATIONS = 1, 8 and 16.
-//
-// Author: Said
 
 `timescale 1ns/1ps
 
