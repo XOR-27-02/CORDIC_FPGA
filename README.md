@@ -18,6 +18,13 @@ The sweep measures register-to-register timing with each core built separately. 
 
 ## Run the Nexys 4 demo
 
+<p align="center">
+  <img src="docs/images/board-uart-47_8deg.jpg" width="44%" alt="Nexys 4 showing sine 0.74 and cosine 0.67 after 47.8 degrees was sent from the browser panel">
+  <img src="docs/images/board-135deg.jpg" width="54%" alt="Nexys 4 showing sine 0.71 and cosine -0.71">
+</p>
+
+Left: 47.8° sent from the browser panel over USB-UART; the display shows sine 0.74 and cosine 0.67 (Center mode). Right: an angle near 135°, sine 0.71 and cosine −0.71.
+
 With Vivado 2026.1 on your path, build from the repository root:
 
 ```bash
@@ -53,3 +60,14 @@ python3 benchmarks/summarize_sweep.py build/cordic-benchmark
 ```
 
 The Vivado runners default to all published targets. To rerun a single sweep point, use `bash benchmarks/run_sweep.sh . cordic_pipelined:215`. Logs, reports and the regenerated CSV go under `build/cordic-benchmark`. Set `CORDIC_OUTPUT_DIR` to use a different directory and pass that same directory to the CSV collector. Windows users can run the model and shared core tests with [`run_tests.ps1`](run_tests.ps1).
+
+## Authors
+
+- **Ishaq Kolla** ([@Ishaq-ML](https://github.com/Ishaq-ML)): iterative core, angle reduction and output restore, Python reference model and its tests, Nexys 4 demo (UART input, decimal display, angle panel), Vivado benchmark and comparison report.
+- **Said** ([@XOR-27-02](https://github.com/XOR-27-02)): micro-rotation stage, unrolled and registered unrolled cores, pipelined core, shared core testbench and the Windows test runner.
+
+Parts of the code were written with AI assistance.
+
+## License
+
+[MIT](LICENSE)
