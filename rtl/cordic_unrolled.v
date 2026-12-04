@@ -9,8 +9,6 @@
 //         16-bit outputs and the quadrant fix are in cordic_output_restore.
 // Constants (cordic_constants.vh) are set for the 20-bit internal formats.
 // Full-circle registered core: cordic_unrolled_reg.v.
-//
-// Author: Said
 
 module cordic_unrolled #(
     parameter integer ITERATIONS = 16   // number of micro-rotations, 1 .. 16
