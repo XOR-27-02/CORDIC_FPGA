@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CORDIC Angle Panel</title>
+  <style>
+    :root {
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #142e37;
+      background: #edf3f4;
+      accent-color: #00665d;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; border-top: 5px solid #00665d; }
+    main {
+      max-width: 34rem;
+      margin: clamp(1.25rem, 9vw, 5rem) auto;
+      padding: 0 1rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    header p { color: #415b64; margin: .65rem 0 1.75rem; }
+    form { background: #fff; border: 1px solid #bcced2; border-radius: 14px; padding: 1.25rem; }
+    label { display: block; font-weight: 650; margin-bottom: .45rem; }
+    .controls { display: flex; gap: .65rem; flex-wrap: wrap; }
+    input, button { font: inherit; min-height: 3rem; border-radius: 8px; }
+    input {
+      flex: 1 1 9rem;
+      min-width: 0;
+      padding: .55rem .75rem;
+      border: 1px solid #718b92;
+      color: #142e37;
+      font-variant-numeric: tabular-nums;
+      caret-color: #00665d;
+    }
+    input::placeholder { color: #526971; }
+    button {
+      padding: .55rem 1rem;
+      border: 1px solid transparent;
+      color: #fff;
+      background: #00665d;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color 160ms ease;
+    }
+    button:hover { background: #005149; }
+    button:active { background: #003d37; }
+    button:disabled { background: #50686a; cursor: wait; }
+    :focus-visible { outline: 2px solid #00665d; outline-offset: 3px; }
+    .port { margin: 1rem 0 0; color: #415b64; font-size: .875rem; }
+    code { overflow-wrap: anywhere; }
+    #status {
+      min-height: 1.5em;
+      margin: .65rem 0 0;
+      overflow-wrap: anywhere;
+    }
+    #status[data-state="error"] { color: #992e24; }
+    #status[data-state="sent"] { color: #005149; }
+    ::selection { background: #c8e7e1; color: #142e37; }
+    @media (max-width: 25rem) { .controls > * { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CORDIC Angle Panel</h1>
+      <p>Send an angle to the Nexys 4. Read sine and cosine on the board’s display.</p>
+    </header>
+    <form id="angle-form">
+      <label for="angle">Angle (degrees)</label>
+      <div class="controls">
+        <input id="angle" name="angle" type="text" maxlength="64" placeholder="e.g. −45 or 22.5"
+               autocomplete="off" spellcheck="false" required autofocus>
+        <button type="submit">Send angle</button>
+      </div>
+      <p class="port">USB-UART port <code id="port">Loading…</code></p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector("#angle-form");
+    const angle = document.querySelector("#angle");
+    const port = document.querySelector("#port");
+    const status = document.querySelector("#status");
+    const send = form.querySelector("button");
+
+    async function refreshPort() {
+      try {
+        const response = await fetch("/port");
+        const data = await response.json();
+        port.textContent = data.port ?? "Unavailable";
+      } catch {
+        port.textContent = "Unavailable";
+      }
+    }
+
+    refreshPort();
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (send.disabled) return;
+      const degrees = angle.value.trim().replaceAll("−", "-");
+      send.disabled = true;
+      status.dataset.state = "pending";
+      status.textContent = "Sending…";
+      try {
+        const response = await fetch("/angle", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ degrees })
+        });
+        const { message } = await response.json();
+        status.dataset.state = response.ok ? "sent" : "error";
+        status.textContent = message;
+      } catch {
+        status.dataset.state = "error";
+        status.textContent = "The local panel is unavailable. Reopen it and try again.";
+      } finally {
+        send.disabled = false;
+        refreshPort();
+        if (angle.value.trim().replaceAll("−", "-") === degrees) {
+          angle.focus();
+          angle.select();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
